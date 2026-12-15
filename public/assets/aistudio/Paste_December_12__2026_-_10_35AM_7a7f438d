@@ -1,0 +1,472 @@
+NetWise System Plan
+CMD command scenarios, 2D wiring simulation, points, ranks and leaderboard. Modeled on how Coursera (graded quizzes, pass marks, retakes) and Cisco Networking Academy (module quizzes, Packet Tracer activities, checkpoint exams, badges) score learners.
+1. Overview and Goals
+NetWise is a networking practice platform with two kinds of challenges:
+•	CMD Scenarios (64): the learner reads a real-life network problem and types the correct Command Prompt command, or picks the right command and reads the output.
+•	2D Wiring Simulations (20): the learner drags devices and cables on a 2D canvas, sets IPs, and verifies the network works, like a lightweight Packet Tracer.
+Goals
+•	Learn by doing: every item is a scenario, not a definition.
+•	Every item has points, so progress is visible like Coursera grades and Cisco module scores.
+•	Friendly competition with ranks, badges and a Top 3 leaderboard that uses the gold, silver and bronze profile borders.
+•	Works for self-study and for a teacher running a class.
+2. Learning Structure
+Level	Cisco / Coursera equivalent	NetWise unit
+Course	Course	NetWise Networking Essentials
+Module	Module with graded quiz	8 CMD Modules + 5 Wiring Levels
+Item	Quiz question / Packet Tracer activity	CMD Scenario / Wiring Scenario
+Checkpoint	Checkpoint exam	Mid-course exam after CMD Module 4 and after Wiring Level 3
+Final	Final exam	NetWise Final Exam (mixed, 200 points)
+Reward	Certificate / digital badge	Module badges and the NetWise Master certificate
+The learner sees a progress bar per module (like Coursera) and a completion percentage per activity (like Packet Tracer).
+3. Points and Scoring System
+3.1 Base points
+Difficulty	CMD scenario	Wiring scenario
+Easy	10	40 (Level 1)
+Medium	20	60 to 80 (Levels 2 and 3)
+Hard	30	100 to 120 (Levels 4 and 5)
+3.2 Bonuses and penalties
+Rule	Effect
+First-try correct	+20% of base points
+Speed bonus (answered in the top 25% of the time limit)	+5 points
+Streak (3, 5, 10 correct in a row)	+5, +10, +20 points
+Hint used	-25% of base points per hint (max 2 hints)
+Wrong attempt	-10% of base points per extra attempt (never below 30% of base)
+Module perfect score	+25 points
+Daily login streak	+5 points per day, max +35 per week
+3.3 Partial credit (like Packet Tracer completion %)
+CMD scenarios that need a full command with options award partial credit:
+•	Correct command name: 50%
+•	Correct options or switches: 30%
+•	Correct target, IP or host: 20%
+Wiring scenarios award:
+•	Correct devices placed: 30%
+•	Correct cables and ports: 40%
+•	Correct IP, mask and gateway settings: 20%
+•	Final ping or connectivity test passes: 10%
+3.4 Totals available
+Section	Items	Base points
+CMD Scenarios (8 modules x 150)	64	1,200
+Wiring Scenarios (5 levels)	20	1,600
+Final Exam	20 questions	200
+Total base points	84 graded items	3,000
+Bonuses can push a top learner above 3,000 XP.
+4. Quiz Formats
+1.	Type the command: a CMD window where the learner types the command, then sees simulated output.
+2.	Choose the right output: pick which command produced the shown output.
+3.	Fix the fault: read a failing output and choose the next troubleshooting step.
+4.	Order the steps: drag commands into the correct troubleshooting order.
+5.	Wiring canvas: build or repair the topology on the 2D simulator.
+Every answer shows instant feedback with the correct command, a short explanation and what the output means, like Coursera's per-question feedback.
+5. CMD Scenarios (64 items, 1,200 points)
+Each module has 8 scenarios: 3 Easy (10), 3 Medium (20), 2 Hard (30) = 150 points per module.
+Module 1: Connectivity with ping (150 pts)
+#	Scenario	Expected command	Pts
+1	Check that your own PC's network stack works (loopback)	ping 127.0.0.1	10
+2	Test if the router at 192.168.1.1 is reachable	ping 192.168.1.1	10
+3	Test internet connection using Google DNS by IP	ping 8.8.8.8	10
+4	Send exactly 10 packets to a server	ping -n 10 server	20
+5	Ping continuously until you stop it	ping -t server	20
+6	Send packets of 1000 bytes	ping -l 1000 server	20
+7	Test the MTU with Don't Fragment set	ping -f -l 1472 server	30
+8	Send 4 pings with a 500 ms timeout	ping -w 500 -n 4 server	30
+Module 2: IP Configuration (150 pts)
+#	Scenario	Expected command	Pts
+9	Show your basic IP address	ipconfig	10
+10	Show full details: MAC, DHCP server, DNS	ipconfig /all	10
+11	Find your computer's name	hostname	10
+12	Release the current DHCP lease	ipconfig /release	20
+13	Get a new IP from DHCP	ipconfig /renew	20
+14	List the MAC address of every adapter	getmac	20
+15	From a given output, identify the subnet mask and default gateway	Read ipconfig output	30
+16	Show IP settings of all interfaces using netsh	netsh interface ip show config	30
+Module 3: DNS and Name Resolution (150 pts)
+#	Scenario	Expected command	Pts
+17	Find the IP address of a website	nslookup example.com	10
+18	A site shows an old address; clear the DNS cache	ipconfig /flushdns	10
+19	View the names your PC has cached	ipconfig /displaydns	10
+20	Ask Google DNS directly for a domain	nslookup example.com 8.8.8.8	20
+21	Find the mail servers of a domain	nslookup -type=mx example.com	20
+22	Find the hostname behind an IP	nslookup 8.8.8.8	20
+23	Find the authoritative name servers of a domain	nslookup -type=ns example.com	30
+24	Site opens by IP but not by name; choose the fix sequence	flushdns, then change DNS server	30
+Module 4: Paths and Routing (150 pts)
+#	Scenario	Expected command	Pts
+25	See every router between you and a website	tracert example.com	10
+26	Show the PC's routing table	route print	10
+27	Show routes using netstat	netstat -r	10
+28	Trace faster without resolving names	tracert -d example.com	20
+29	Limit the trace to 15 hops	tracert -h 15 example.com	20
+30	Find which hop is losing packets	pathping example.com	20
+31	Add a route to 10.10.0.0/24 through 192.168.1.254	route add 10.10.0.0 mask 255.255.255.0 192.168.1.254	30
+32	Remove that static route	route delete 10.10.0.0	30
+Module 5: Ports and Connections (150 pts)
+#	Scenario	Expected command	Pts
+33	See current active connections	netstat	10
+34	See all listening ports	netstat -an	10
+35	Show addresses and ports as numbers	netstat -n	10
+36	Show which process ID owns each connection	netstat -ano	20
+37	Find what is using port 80	netstat -ano | findstr :80	20
+38	Turn a PID into a program name	tasklist | findstr PID	20
+39	Show per-protocol statistics (TCP, UDP, ICMP)	netstat -s	30
+40	Test if port 443 on a server is open (PowerShell)	Test-NetConnection server -Port 443	30
+Module 6: ARP and LAN (150 pts)
+#	Scenario	Expected command	Pts
+41	See which MAC belongs to which IP on your LAN	arp -a	10
+42	View your NetBIOS name table	nbtstat -n	10
+43	List computers visible on the network	net view	10
+44	Add a static ARP entry for 192.168.1.50	arp -s 192.168.1.50 aa-bb-cc-dd-ee-ff	20
+45	Remove that ARP entry	arp -d 192.168.1.50	20
+46	Get the NetBIOS name of 192.168.1.20	nbtstat -A 192.168.1.20	20
+47	Two PCs may share one IP; choose the checks	arp -a then ipconfig /all	30
+48	Map drive Z: to a shared folder on a server	net use Z: \\server\share	30
+Module 7: netsh and Configuration (150 pts)
+#	Scenario	Expected command	Pts
+49	List all network interfaces	netsh interface show interface	10
+50	List saved Wi-Fi profiles	netsh wlan show profiles	10
+51	Check current Wi-Fi signal and SSID	netsh wlan show interfaces	10
+52	Set a static IP 192.168.1.50 on Ethernet	netsh interface ip set address "Ethernet" static 192.168.1.50 255.255.255.0 192.168.1.1	20
+53	Switch Ethernet back to DHCP	netsh interface ip set address "Ethernet" dhcp	20
+54	Set DNS to 8.8.8.8	netsh interface ip set dns "Ethernet" static 8.8.8.8	20
+55	TCP/IP is corrupted; reset the stack	netsh int ip reset	30
+56	Browser fails but ping works; reset Winsock	netsh winsock reset	30
+Module 8: Security and Remote Tools (150 pts)
+#	Scenario	Expected command	Pts
+57	Check whether the firewall is on	netsh advfirewall show allprofiles	10
+58	List local user accounts	net user	10
+59	Read a website's HTTP headers	curl -I https://example.com	10
+60	Connect to a device remotely and securely	ssh user@192.168.1.10	20
+61	Block inbound Telnet (port 23)	netsh advfirewall firewall add rule name="Block Telnet" dir=in action=block protocol=TCP localport=23	20
+62	Reveal the saved password of a Wi-Fi profile you own	netsh wlan show profile name="X" key=clear	20
+63	Start a network trace capture	netsh trace start capture=yes	30
+64	Boss: "No internet" troubleshooting chain, in order	ipconfig, ping gateway, ping 8.8.8.8, nslookup	30
+6. 2D Wiring Simulation (20 scenarios, 1,600 points)
+The learner works on a 2D canvas with a device tray (PC, laptop, switch, router, access point, server, printer, modem, firewall), a cable tray (straight-through, crossover, console, fiber, serial) and an IP panel.
+Level 1: Cable Basics (4 x 40 = 160 pts)
+#	Scenario	Win condition	Pts
+W1	Connect a PC to a switch	Straight-through cable, PC NIC to switch port, link light turns green	40
+W2	Connect two PCs directly	Crossover cable (or auto-MDIX note), ping succeeds	40
+W3	Configure a router from a PC	Rollover/console cable to console port	40
+W4	Connect modem to router	Cable from modem LAN to router WAN port	40
+Level 2: Building a LAN (4 x 60 = 240 pts)
+#	Scenario	Win condition	Pts
+W5	Star topology with 4 PCs	All PCs on one switch, all pings pass	60
+W6	Join two switches	Uplink between switches, PCs on both sides ping	60
+W7	Add a network printer	Printer on switch, IP set in the same subnet	60
+W8	Add a wireless access point	AP on switch, laptop connects by Wi-Fi	60
+Level 3: Router and Subnets (4 x 80 = 320 pts)
+#	Scenario	Win condition	Pts
+W9	Connect two LANs with one router	Two router interfaces, one per LAN	80
+W10	Set IPs, masks and gateways for both LANs	Cross-LAN ping succeeds	80
+W11	Add a server farm behind the router	Servers reachable from both LANs	80
+W12	Build a DMZ for a web server	Web server on its own router interface, LAN cannot be reached from it	80
+Level 4: WAN and Wireless (4 x 100 = 400 pts)
+#	Scenario	Win condition	Pts
+W13	Connect an office to an ISP	Router WAN to ISP cloud, default route set	100
+W14	Link a branch office over WAN	Serial or VPN link, branch PCs reach HQ	100
+W15	Link two buildings with fiber	Fiber and media converters on both sides	100
+W16	Separate guest Wi-Fi from staff	Guest SSID in its own subnet, no access to staff LAN	100
+Level 5: Fault Finding (4 x 120 = 480 pts)
+#	Scenario	Win condition	Pts
+W17	Wrong cable type breaks a link	Find and replace the wrong cable	120
+W18	A port is down or a link light is red	Find the failed port or cable and restore the link	120
+W19	Duplicate IP and wrong gateway	Fix addressing using ipconfig and arp	120
+W20	Boss: 3 hidden faults across one topology	Find and fix all 3, full-network ping passes	120
+Simulator design notes
+•	Snap-to-port cabling with color-coded link lights (green, amber, red).
+•	A CMD window opens on any PC so wiring and commands connect: build the network, then prove it with ping and ipconfig.
+•	The validator compares the learner's topology with an answer key (devices, cable types, port pairs, IP settings).
+•	Hint button reveals one wrong element; each hint costs points.
+7. Grading, Passing and Retakes
+Rule	Setting
+Module pass mark	80% of module points
+Checkpoint exam pass mark	75%
+Final exam pass mark	80%
+Attempts per item	3, with decreasing points
+Module retake	Unlimited, best score kept, 10 minute cooldown after a failed attempt
+Next module unlock	Passing the previous module (Coursera-style gating)
+Feedback	Instant, with the explanation and the command output
+Certificate	NetWise Master certificate with 80% overall and Final Exam passed
+8. Levels, Badges, Ranks and Leaderboard
+8.1 XP levels
+Level	Title	XP needed
+1	Packet Rookie	0
+2	Cable Crafter	300
+3	Subnet Scout	700
+4	Router Ranger	1,200
+5	Network Technician	1,800
+6	Network Engineer	2,400
+7	NetWise Master	3,000
+8.2 Badges (Cisco-style digital badges)
+•	Module badges: one per CMD module and per Wiring Level when the pass mark is reached.
+•	Perfect Run: 100% on a module.
+•	No Hints: finish a wiring level without hints.
+•	Speed Demon: 5 speed bonuses in a row.
+•	Troubleshooter: clear W17 to W20.
+•	Streak Keeper: 7-day login streak.
+8.3 Leaderboard and profile borders
+•	Weekly, monthly and all-time boards, plus a class board for teachers.
+•	Top 3 get the rank profile borders: 1st gets the gold border, 2nd the silver border, 3rd the bronze border, shown around the profile picture on the leaderboard, quiz header and profile page.
+•	Ties are broken by higher accuracy, then lower total time.
+•	Borders are removed automatically when the learner drops out of the Top 3.
+9. System Features and Screens
+Area	Features
+Account	Sign up, login, profile picture, nickname, class code
+Dashboard	XP, level, progress per module, next recommended scenario, daily streak
+CMD Quiz	Simulated CMD window, timer, hint, instant feedback, review mode
+Wiring Simulator	2D canvas, device and cable trays, IP panel, test ping, validation
+Exams	Checkpoints and final exam, randomized item order
+Rewards	Badges, certificate (PDF), level-up animation
+Leaderboard	Weekly, monthly, all-time, class, Top 3 borders
+Teacher / Admin	Create classes, add or edit scenarios, set points, view reports, export grades
+10. Technical Plan
+•	Front end: web app (HTML, CSS, JavaScript or React). The wiring canvas uses HTML5 Canvas or SVG.
+•	CMD engine: a command parser that accepts variations (case-insensitive, switch order, extra spaces) and returns pre-written simulated output. No real commands are executed on the learner's machine.
+•	Back end: Node.js or Firebase for accounts, scores and leaderboard.
+•	Database tables:
+o	users (id, nickname, avatar, level, xp)
+o	scenarios (id, type, module, prompt, answer_key, points, difficulty)
+o	attempts (id, user, scenario, answer, score, hints_used, time_taken)
+o	progress (user, module, best_score, passed)
+o	badges and user_badges
+o	leaderboard (user, period, xp, accuracy, time)
+•	Wiring answer key: stored as JSON listing devices, links (port to port, cable type) and IP settings.
+•	Anti-cheating: answers are checked on the server, item order is randomized, and attempt timestamps are logged.
+11. Rollout Timeline
+Week	Milestone
+1	Finalize all 64 CMD and 20 wiring scenarios, answer keys and points
+2	CMD engine and quiz screens (Modules 1 to 4)
+3	CMD Modules 5 to 8, scoring, hints and feedback
+4	2D wiring canvas with Levels 1 and 2
+5	Wiring Levels 3 to 5 and fault scenarios
+6	Levels, badges, leaderboard and Top 3 borders
+7	Exams, certificate, teacher dashboard
+8	Testing with real learners, point balancing, launch
+12. Success Measures
+•	At least 80% of testers finish Module 1 without help.
+•	Average module completion rate above 60%.
+•	Wiring scenarios completed in under 10 minutes on average.
+•	Learners rate the feedback as helpful in a short survey.
+
+Part 2: Lessons, XP, Security and the Master Build Plan
+This part extends Sections 1 to 12. Where it conflicts with an earlier section, Part 2 wins (the XP level table in 13.4 replaces Section 8.1).
+13. Lessons and XP (per lesson and per module)
+Students earn XP in three ways: finishing a lesson, finishing a module, and answering scenarios correctly (the points from Sections 5 and 6). XP only becomes official after the security checks in Section 14 pass.
+13.1 Lesson structure
+Every lesson follows the same four steps, like a Cisco Academy topic:
+1.	Learn: short reading or video with command examples.
+2.	Watch: guided demo in the CMD window or on the wiring canvas.
+3.	Try: hands-on practice in the sandbox with no points at stake.
+4.	Check: 3 to 5 randomized questions. 80% or higher completes the lesson.
+CMD modules have 4 lessons each (32 lessons), and each Wiring Level has 3 lessons (15 lessons), so there are 47 lessons in total.
+CMD Module	Lessons
+1. Connectivity	What ping and ICMP do; Reading replies and timeouts; Ping options (-n, -t, -l, -f, -w); Ping troubleshooting order
+2. IP Configuration	IP, mask and gateway basics; ipconfig and ipconfig /all; DHCP release and renew; hostname, getmac and reading output
+3. DNS	How DNS works; nslookup basics; DNS cache commands; Record types (MX, NS) and DNS faults
+4. Paths and Routing	How packets hop; tracert and pathping; Reading the routing table; Static routes (add and delete)
+5. Ports and Connections	What ports and sockets are; netstat options; Finding a process by port (PID, tasklist); Testing ports
+6. ARP and LAN	MAC vs IP; ARP cache commands; NetBIOS and net commands; Spotting duplicate IPs
+7. netsh and Configuration	netsh basics; Static IP and DNS with netsh; Wi-Fi profiles and signal; Resetting TCP/IP and Winsock
+8. Security and Remote Tools	Firewall basics; netsh firewall rules; SSH and curl; Full troubleshooting method
+
+Wiring Level	Lessons
+1. Cable Basics	Cable types and when to use them; Ports, link lights and NICs; Console access to a router
+2. Building a LAN	Switches and star topology; Joining switches; Adding printers and access points
+3. Router and Subnets	Routers and gateways; Subnetting a /24 into LANs; Servers and DMZ
+4. WAN and Wireless	ISP links, default routes and NAT; Serial and fiber links; Wi-Fi, SSIDs and VLANs
+5. Fault Finding	A step-by-step troubleshooting method; Reading link lights and interface status; Using ipconfig, ping, tracert and arp to isolate faults
+13.2 XP table
+Event	XP	Rule
+Finish a lesson	20	All 4 steps done and Check at 80% or higher
+Perfect lesson check on first try	+10	Counts once per lesson
+Finish a CMD module	100	All 4 lessons done, module quiz at 80% or higher, Verify Check passed
+Finish a Wiring Level	150	All 3 lessons done, level simulations at 80% or higher, Verify Check passed
+Scenario points	2,800	From Sections 5 and 6
+Final Exam	200	Supervised and identity-verified only
+Base XP available: lessons 940 (32 x 20 + 15 x 20), module and level completion 1,550 (8 x 100 + 5 x 150), scenarios 2,800, Final Exam 200, for a total of 5,490 XP. Bonuses from Section 3.2 and perfect-lesson XP are extra.
+13.3 Anti-farming rules
+•	A lesson gives XP once. Repeating it gives no XP.
+•	A scenario gives full points once. Replays give 0 XP but still count toward practice stats.
+•	XP from scenarios counts only if the lesson before it is complete (no skipping ahead).
+•	Daily XP cap of 600 so nobody can rush a whole course in one sitting. Teachers can raise the cap for exam week.
+13.4 Revised XP levels (replaces Section 8.1)
+Level	Title	XP needed
+1	Packet Rookie	0
+2	Cable Crafter	500
+3	Subnet Scout	1,200
+4	Router Ranger	2,000
+5	Network Technician	3,000
+6	Network Engineer	4,000
+7	NetWise Master	5,000
+Leaderboards and the Top 3 borders use verified XP only.
+14. Security and Identity Verification
+Goal: every XP point should prove that the right student did the work themselves. The system uses layers, so no single trick can fake a finish.
+14.1 Verification gates
+Gate	When	Check	If it fails
+G1 Login	Every session	Password plus a one-time code sent to the school email, one active session per account	Login blocked, teacher notified after 5 failures
+G2 Lesson active time	During a lesson	Heartbeats confirm the page is active; at least 60% of the estimated lesson time	Lesson cannot be completed
+G3 Lesson Check	End of a lesson	Randomized questions from a pool, server-side grading	Retry with different questions
+G4 Identity re-check	Before every module quiz	Student PIN plus a fresh email code; optional webcam snapshot (see 14.3)	Quiz does not start
+G5 Monitored attempt	During a module quiz or simulation	Integrity score tracking (14.2), locked timer, no pause	XP held or rejected by score
+G6 Verify Check	After the module quiz	2 random follow-up questions on the same module (for example: "Why did this command fail?") answered within 3 minutes	Module marked incomplete until passed
+G7 Supervised Final	Final Exam	Teacher-issued session code, school lab or live class, ID shown to the teacher	Final Exam score not counted
+14.2 Integrity score
+Each attempt starts at 100. The server lowers it when it sees suspicious behavior.
+Signal	Deduction
+Tab or window switch during a quiz	-3 each (max -15)
+Paste into the CMD box	-10
+Finished faster than 25% of the minimum expected time	-15
+Device, browser or IP change mid-attempt	-10
+Second login to the same account	-20
+Answers match another student's randomized seed pattern	-40
+Failed identity re-check	-50
+
+Final score	XP status
+85 to 100	Verified automatically
+70 to 84	Under review: teacher decides within 3 days (watch the replay, or ask the student to explain verbally)
+Below 70	Rejected: teacher can still override after review
+XP flows through four statuses: Pending, Verified, Under review, Rejected. Only Verified XP counts for levels, badges, borders and certificates.
+14.3 Identity options (schools choose)
+Option	How it works	Notes
+A. PIN plus email code (default)	Student PIN and a one-time code to the school email before each quiz	Low privacy risk, works everywhere
+B. Supervised mode	Teacher opens a session code; students join from the lab or a live class	Required for the Final Exam
+C. Webcam snapshot (optional)	Photo taken at the quiz start, kept encrypted, only a teacher can view it when a flag appears	Needs written consent (and parent or guardian consent for minors); deleted at the end of the term
+The system does not use automatic face recognition. A teacher looks at the snapshot only when something is flagged. Follow your school's data privacy rules (for example, the Data Privacy Act of 2012 in the Philippines) and collect only what you need.
+14.4 Proof of work
+•	Randomized seeds: every student gets different IP addresses, hostnames, MAC addresses, ports and fault choices, so copied answers fail.
+•	CMD log: every command typed is stored with a timestamp. Pasted commands are flagged.
+•	Wiring replay: every drag, cable and setting change is recorded as an action timeline. The teacher can replay it like a video. A finished build with almost no actions is flagged.
+•	Server-side grading: the browser never sends a score or XP. It sends actions and answers, and the server calculates everything.
+•	Verify Check (G6): two quick explanation questions prove the student understands what they built.
+14.5 Platform security
+•	HTTPS everywhere, passwords hashed with bcrypt or Argon2, short-lived login tokens.
+•	Role-based access: student, teacher, admin. Students cannot see answer keys.
+•	XP ledger is append-only: every entry has a reason code, time, scenario and status. XP is never edited, only added or reversed.
+•	Rate limits on login, OTP and answer submission.
+•	The CMD simulator never runs real commands. It only parses text and returns prepared output, which blocks injection.
+•	Audit log of every teacher override.
+•	Certificates carry a unique ID and a QR code that opens a public verification page showing the name, date and score.
+•	Daily backups, and an admin report of accounts with repeated flags.
+14.6 Teacher review queue
+Teachers get a list of items Under review with the integrity score, reasons, CMD log and wiring replay. They can Approve, Reject, or Ask for a viva (a short oral check). Every decision is logged.
+15. Corrections and Clarifications to the CMD Scenarios
+These notes make Section 5 accurate to a real Windows 10/11 Command Prompt.
+•	Run as administrator: these scenarios need an elevated Command Prompt, so the simulator shows 'The requested operation requires elevation' until the student clicks Run as administrator: #12, 13, 18, 31, 32, 44, 45, 52, 53, 54, 55, 56, 61, 62, 63. Opening the elevated prompt is part of the lesson, not a trick.
+•	Option order: Windows accepts options before or after the target, so ping -n 10 server and ping server -n 10 are both correct. Switches can use - or / where Windows allows it, and commands are not case-sensitive.
+•	#7 MTU test: 1472 bytes of data plus 28 bytes of headers equals 1500, the standard Ethernet MTU. A reply to 1472 and failure at 1473 or more means the path MTU is 1500.
+•	#40 Port test: Test-NetConnection is a PowerShell command. The simulator opens a PowerShell prompt for this one scenario and says so in the prompt text.
+•	#60 SSH: the OpenSSH client is built into current Windows 10/11, so ssh user@host works in Command Prompt.
+•	Pipes: findstr after a pipe (#37, #38) is supported by the parser.
+•	Reading output: scenarios 15, 24, 47 and 64 grade a decision (which output line or which next step), not a typed command. Their answer type is 'choose' or 'order the steps'.
+•	Wrong-but-close answers get feedback instead of silence, for example: 'ipconfig shows your IP, but you need ipconfig /all to see the DHCP server'.
+16. Complete 2D Wiring Simulation Specification
+16.1 Cable and device rules (Classic training mode)
+The simulator teaches the classic rules. A teacher can switch a class to Modern auto-MDIX mode, where any Ethernet copper cable works between Ethernet devices, but the wrong media (for example, copper into a fiber port) still fails.
+Connection	Correct cable (Classic mode)
+PC to switch, router to switch, AP to switch, printer to switch, server to switch	Straight-through
+PC to PC, switch to switch, router to router, PC to router	Crossover
+PC serial port to router Console	Rollover (console)
+Router to router over WAN serial	Serial cable (one end DCE with clock rate, one end DTE)
+Modem LAN port to router WAN port	Straight-through
+Switch SFP port to switch SFP port	Fiber (multimode for about 300 m, single-mode for about 2 km)
+Link light colors: green = link up, amber = negotiating or blocked, red = fault (wrong cable type or failure), off = no cable or port administratively shut down.
+Device catalog: PC, laptop (wireless), server, printer, switch (Fa0/1 to Fa0/24, Gi0/1 to Gi0/2), router (Gi0/0, Gi0/1, Gi0/2, Se0/0/0, Console), access point, modem, firewall (Inside, DMZ, Outside), ISP cloud or ISP router, media converter.
+16.2 Scoring and validation
+Every scenario uses the 30 / 40 / 20 / 10 split from Section 3.3:
+•	Devices (30%): correct device types and counts.
+•	Cables (40%): correct port pairs and cable types. Any free port counts unless the scenario names a specific port.
+•	Settings (20%): IPs, masks, gateways, VLANs, SSID, routes.
+•	Test (10%): a scripted check passes (ping, tracert, HTTP or print test).
+The validator compares the student's topology graph with the answer key and then runs the test script on the student's own build. Addresses below are the base example; the system shifts the network numbers for each student (the seed in Section 14.4).
+16.3 All 20 scenarios
+Level 1: Cable Basics (40 pts each)
+#	Devices	Cables	Addressing	Pass checks
+W1	PC0, SW0	PC0 Fa0 to SW0 Fa0/1, straight-through	PC0 192.168.1.10/24	Both link lights green, IP valid
+W2	PC0, PC1	PC0 Fa0 to PC1 Fa0, crossover	192.168.1.10 and .11 /24	Ping both ways, 0% loss
+W3	PC0, R1	PC0 RS-232 to R1 Console, rollover	None	Terminal session opens; student sets the router hostname
+W4	Modem0, R1	Modem LAN to R1 Gi0/1, straight-through	R1 Gi0/1 gets 192.168.100.x/24 by DHCP	Lights green, R1 shows a DHCP address
+Level 2: Building a LAN (60 pts each)
+#	Devices	Cables	Addressing	Pass checks
+W5	SW0, PC0 to PC3	Each PC to SW0 Fa0/1 to Fa0/4, straight-through	192.168.1.11 to .14 /24	All 6 PC pairs ping
+W6	SW0, SW1, PC0 to PC3	PCs to their switch, straight-through; SW0 Fa0/24 to SW1 Fa0/24, crossover	192.168.1.11 to .14 /24	PC0 pings PC3 across the uplink
+W7	SW0, PC0, PC1, Printer0	All straight-through to SW0	PCs .10 and .11, printer .50 /24	Both PCs ping the printer; test print job reaches port 9100
+W8	SW0, AP0, PC0, Laptop0	AP to SW0 Fa0/2 and PC0 to Fa0/1, straight-through	PC0 .10, laptop .20 /24	SSID NetWise-Staff with WPA2 passphrase (8+ characters); laptop joins and pings PC0
+Level 3: Router and Subnets (80 pts each)
+#	Devices	Cables	Addressing	Pass checks
+W9	R1, SW0, SW1, PC0 to PC3	R1 Gi0/0 to SW0 Fa0/24, R1 Gi0/1 to SW1 Fa0/24, PCs to switches, all straight-through	R1 Gi0/0 192.168.1.1/24, Gi0/1 192.168.2.1/24	Both router interfaces up/up (no shutdown)
+W10	Same as W9	Same as W9	LAN A: .10 and .11 with gateway 192.168.1.1. LAN B: 192.168.2.10 and .11 with gateway 192.168.2.1	PC0 pings PC2; tracert shows 192.168.1.1 as hop 1
+W11	W9 plus SW2, SRV0, SRV1	R1 Gi0/2 to SW2 Fa0/24, servers to SW2, straight-through	R1 Gi0/2 192.168.3.1/24, servers .10 and .11 with gateway 192.168.3.1	PCs on both LANs ping both servers; HTTP to SRV0 loads
+W12	FW0, SW0, PC0, WEB0, ISP0	FW Inside to SW0, FW DMZ to WEB0, straight-through; FW Outside to ISP0, crossover	Inside 192.168.1.1/24, DMZ 172.16.1.1/24, WEB0 172.16.1.10	LAN and Outside reach WEB0 on HTTP; WEB0 cannot reach the LAN; Outside cannot reach the LAN
+Level 4: WAN and Wireless (100 pts each)
+#	Devices	Cables	Addressing	Pass checks
+W13	R1, SW0, PC0, ISP0	R1 Gi0/0 to SW0, straight-through; R1 Gi0/1 to ISP0, crossover	R1 Gi0/1 203.0.113.2/30, ISP0 203.0.113.1, LAN 192.168.1.0/24; default route via 203.0.113.1; NAT overload	PC0 pings 8.8.8.8; tracert shows 192.168.1.1 then 203.0.113.1
+W14	R1, R2, SW0, SW1, PC0, PC1	R1 Se0/0/0 (DCE, clock rate 64000) to R2 Se0/0/0 (DTE); LAN links straight-through	Link 10.0.0.1 and 10.0.0.2 /30; HQ LAN 192.168.1.0/24; branch LAN 192.168.2.0/24; static route on each router	Serial up/up; branch PC pings HQ PC
+W15	SW-A, SW-B, PC0, PC1	SW-A Gi0/1 to SW-B Gi0/1 by fiber (student picks multimode for 300 m, single-mode for the 2 km variant); PCs straight-through	192.168.1.0/24	Wrong fiber type fails; ping passes across the fiber
+W16	R1, SW0, AP0, PC0 (staff), Laptop0 (guest), ISP0	R1 Gi0/0 to SW0 Gi0/1 (trunk), AP0 to SW0 Fa0/2 (trunk), PC0 to SW0 Fa0/1 (access VLAN 10)	VLAN 10 staff 192.168.10.0/24, VLAN 20 guest 192.168.20.0/24, gateways .1 on subinterfaces Gi0/0.10 and Gi0/0.20	Guest cannot ping staff PC; guest reaches 8.8.8.8; staff reaches everything
+Level 5: Fault Finding (120 pts each)
+#	Prebuilt network	Fault (random from the pool)	How the student finds it	Pass checks
+W17	SW0, SW1, PC0 to PC3	A straight-through cable between the two switches (red light)	Link light colors	Replace with crossover; PC0 pings PC3
+W18	SW0, PC0 to PC3	One of: cable unplugged, switch port shut down, PC in the wrong VLAN	Link lights, switch port status	Lights green; all PCs ping each other
+W19	Two LANs and R1	Duplicate IP address or wrong gateway	ipconfig /all, arp -a, ping	No IP conflict; cross-LAN ping passes
+W20	Two LANs, R1, ISP0	Three faults from the pool: wrong cable type, shutdown router interface, wrong mask, wrong gateway, wrong DNS, missing default route, duplicate IP, wrong Wi-Fi passphrase	ipconfig, ping, tracert, nslookup	All three fixed; full-network ping and nslookup work
+16.4 Simulator build notes
+•	Each device has a click panel: Config (IP, mask, gateway, VLAN, SSID) and Desktop (opens the CMD window from Section 17).
+•	Routers and switches have a mini command line with a small set of commands (ip address, no shutdown, shutdown, switchport access vlan, ip route). Students can also use a GUI form. The GUI is allowed, but it is marked in the replay.
+•	Faults in Level 5 are applied by the server from a seeded list, so two students rarely get the same combination.
+17. CMD Engine Specification
+Part	Rule
+Supported commands	ping, ipconfig, getmac, hostname, nslookup, tracert, pathping, route, netstat, tasklist, findstr, arp, nbtstat, net, netsh, curl, ssh, Test-NetConnection (PowerShell)
+Parsing	Not case-sensitive, extra spaces ignored, quotes supported, option order flexible where Windows allows it
+Unknown command	Prints the Windows message 'is not recognized as an internal or external command, operable program or batch file'
+Elevation	Scenarios tagged admin show the elevation error until the student uses Run as administrator
+Output	Template outputs filled with the student's seed (IP, MAC, hostname, DNS, hops, ports)
+Grading	Key lists accepted patterns plus the three graded parts (command 50%, options 30%, target 20%) from Section 3.3
+Safety	Nothing is executed. Input is treated as plain text only
+Answer key shape for each scenario: id, module, difficulty, points, needs_admin, prompt, accepted patterns, graded parts, hint 1 and hint 2, the feedback text, and the seeded variables used in the output.
+18. Master Build Plan (12 weeks)
+This plan replaces the 8-week timeline in Section 11.
+18.1 Team roles
+Adapt to your group size. One person can hold more than one role.
+Role	Owns
+Project lead	Schedule, scope, teacher sign-off, final demo
+Content writer	47 lessons, 64 CMD scenarios, 20 wiring scenarios, Final Exam pool, answer keys
+Front-end developer	Dashboard, lesson player, quiz screens, leaderboard, borders
+Back-end developer	Accounts, OTP, database, XP ledger, grading API
+Simulator developer	CMD engine, 2D canvas, validator, replay recorder
+QA and security	Test plan, cheating tests, answer-key checks on real Windows
+Designer	UI, badges, the gold, silver and bronze borders, certificate
+18.2 Phases
+Phase	Weeks	Tasks	Deliverable	Done when
+0. Scope and design	1	Confirm requirements, wireframes, database design, XP rules, consent forms	Approved spec	Teacher and team sign off
+1. Content	1 to 3	Write lessons, scenarios, answer keys, randomization templates, Final Exam pool (60 or more questions)	Content pack	Every command tested on a real Windows 10/11 machine and reviewed by the teacher
+2. Platform core	2 to 4	Sign-up, login with OTP, roles, class codes, database, XP ledger	Working login and ledger	Tests pass; students cannot edit XP from the browser
+3. CMD engine and lessons	3 to 6	Parser, output templates, 4-step lesson player, module quiz, Verify Check	CMD modules playable	All 64 scenarios grade correctly with the right and wrong sample answers
+4. 2D simulator	4 to 8	Canvas, device and cable trays, link lights, config panels, mini CLI, validator, replay	Wiring Levels 1 to 5 playable	Each scenario passes its correct build and rejects three wrong builds
+5. Security and integrity	6 to 9	Integrity score, tab and paste detection, device binding, gates G1 to G7, review queue, audit log	Verified XP pipeline	Cheating test cases are flagged and unverified XP stays out of the leaderboard
+6. Gamification	8 to 10	Levels, badges, leaderboards, Top 3 borders, certificate with QR check	Rewards live	Borders follow Verified XP rank automatically
+7. Teacher tools	9 to 11	Class setup, gradebook export, flags list, analytics	Teacher dashboard	A teacher can review a flagged student end to end
+8. Testing and pilot	10 to 12	Unit and security tests, pilot with 10 to 20 students, balance points and difficulty	Bug list and fixes	No critical bugs; pilot feedback addressed
+9. Launch and upkeep	12 onward	Deploy, backups, monitoring, content updates each term	Live system	Stable for a full term
+18.3 MVP (build this first)
+Login with OTP, CMD Modules 1 and 2, Wiring Levels 1 and 2, lesson XP and module XP, the XP ledger, a basic integrity score, and the leaderboard. Everything else is added after the MVP works.
+18.4 Testing plan
+1.	Answer-key tests: run each of the 64 commands on a real Windows machine and compare the output with the simulator template.
+2.	Validator tests: for each wiring scenario, one correct build must pass and three wrong builds must fail (wrong cable, wrong IP, missing step).
+3.	XP rule tests: repeat lessons, replay scenarios, hit the daily cap, and confirm XP does not duplicate.
+4.	Cheating tests: paste commands, switch tabs, use two devices, finish too fast, change values in the browser developer tools. All must be flagged or rejected.
+5.	Security tests: try other students' data (access control), brute-force OTP (rate limit), and send fake XP (server must ignore it).
+6.	Pilot: a small class does Modules 1 and 2 and Levels 1 and 2, and the team measures finish rates and confusing questions.
+18.5 Risks
+Risk	Mitigation
+The simulator grows too big	MVP first with Levels 1 and 2, then add a level at a time
+Students share answers	Randomized seeds, question pools, Verify Check, supervised Final Exam
+Webcam and privacy concerns	Webcam stays optional, consent is required, teacher-only access, deleted at the end of the term
+Wrong answer keys	Test on real Windows and have the teacher review before release
+Students lose progress	Autosave each step and keep daily backups
+Slow or unreliable internet	Keep pages light, save drafts locally, allow resume within the same attempt
+18.6 Definition of done
+•	All 64 CMD and 20 wiring scenarios work, with answer keys tested.
+•	XP is awarded for every lesson and module, and only the server writes XP.
+•	A student cannot reach Verified XP without passing the gates in Section 14.
+•	The Top 3 leaderboard shows the gold, silver and bronze borders.
+•	A teacher can approve, reject or request a viva for any flagged attempt.
+•	The pilot class completes Module 1 without help.

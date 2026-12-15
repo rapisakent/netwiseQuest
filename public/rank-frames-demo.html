@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NetWise — Retro-Arcade Rank Frames</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0818;
+        --panel: #14102e;
+        --field: #0e0b22;
+        --border: #2f2670;
+        --text: #f3f1fb;
+        --muted: #a69fd0;
+        --purple: #6c4bf0;
+        --cyan: #4fd8f0;
+        --gold: #e8aa1e;
+        --xp-gold: #ffec8c;
+        --xp-cyan: #4fd8f0;
+        --rank-gold: #ffec8c;
+        --rank-silver: #eef7ff;
+        --rank-bronze: #f4b068;
+        --rank-elite: #beacff;
+        --silver: #b2c2d8;
+        --bronze: #c07034;
+        --px: "Press Start 2P", ui-monospace, monospace;
+        --body: "Rajdhani", system-ui, -apple-system, sans-serif;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #eeeaff;
+          --panel: #ffffff;
+          --field: #f6f4ff;
+          --border: #c5bbf5;
+          --text: #151033;
+          --muted: #524a82;
+          --xp-gold: #9a5b00;
+          --xp-cyan: #0b6e88;
+          --rank-gold: #9a5b00;
+          --rank-silver: #40506b;
+          --rank-bronze: #854210;
+          --rank-elite: #4b2ec2;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--body);
+        overflow-x: hidden;
+      }
+
+      body {
+        padding:
+          max(24px, env(safe-area-inset-top))
+          max(16px, env(safe-area-inset-right))
+          max(40px, env(safe-area-inset-bottom))
+          max(16px, env(safe-area-inset-left));
+        background-image:
+          radial-gradient(circle at 50% 0%, rgba(108, 75, 240, 0.22), transparent 55%),
+          linear-gradient(to right, rgba(47, 38, 112, 0.14) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(47, 38, 112, 0.14) 1px, transparent 1px);
+        background-size: 100% 100%, 40px 40px, 40px 40px;
+      }
+
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .wrap > * {
+        min-width: 0;
+      }
+
+      .hero {
+        border: 3px solid var(--purple);
+        background: var(--panel);
+        padding: 22px 24px;
+        box-shadow: 7px 7px 0 #0c0818, 0 0 28px rgba(108, 75, 240, 0.24);
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: var(--px);
+        font-size: clamp(12px, 2.2vw, 20px);
+        line-height: 1.5;
+        text-shadow: 2px 2px 0 var(--purple);
+      }
+
+      .hero p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .card {
+        border: 2px solid var(--border);
+        background: var(--panel);
+        padding: 24px 20px;
+        box-shadow: 6px 6px 0 #0c0818;
+        min-width: 0;
+      }
+
+      .section-title {
+        margin: 0 0 18px;
+        font-family: var(--px);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--cyan);
+      }
+
+      /* Podium Demo */
+      .podium {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 22px;
+        padding-top: 42px;
+        padding-bottom: 12px;
+      }
+
+      .podium-slot {
+        flex: 1 1 240px;
+        max-width: 310px;
+        border: 2px solid var(--border);
+        background: var(--field);
+        padding: 46px 18px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+        box-shadow: 5px 5px 0 #0c0818;
+      }
+
+      .podium-slot.first {
+        flex-basis: 300px;
+        max-width: 350px;
+        border-color: var(--gold);
+        padding-top: 58px;
+        box-shadow: 5px 5px 0 #0c0818, 0 0 28px rgba(255, 205, 70, 0.28);
+      }
+
+      .podium-slot.second {
+        border-color: var(--silver);
+      }
+
+      .podium-slot.third {
+        border-color: var(--bronze);
+      }
+
+      .podium-frame-wrap {
+        display: grid;
+        place-items: center;
+      }
+
+      .podium-slot.first .podium-frame-wrap {
+        padding: 12px 58px 8px;
+      }
+
+      .podium-name {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .podium-xp {
+        font-family: var(--px);
+        font-size: 11px;
+        color: var(--xp-cyan);
+      }
+
+      .podium-slot.first .podium-xp {
+        color: var(--xp-gold);
+      }
+
+      .podium-tag {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        padding: 4px 10px;
+        font-family: var(--px);
+        font-size: 8px;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      /* Elite Spotlight + Leaderboard Row Demo */
+      .tier-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      @media (max-width: 780px) {
+        .tier-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .elite-card {
+        border: 2px solid var(--purple);
+        background: var(--field);
+        padding: 28px 16px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+        box-shadow: 5px 5px 0 #0c0818, 0 0 20px rgba(108, 75, 240, 0.25);
+      }
+
+      .rows {
+        display: grid;
+        gap: 10px;
+      }
+
+      .lb-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 10px 14px;
+        border: 2px solid var(--border);
+        background: var(--field);
+      }
+
+      .lb-row.rank-1 {
+        border-color: var(--gold);
+        box-shadow: 0 0 18px rgba(255, 205, 70, 0.24), 4px 4px 0 #0c0818;
+      }
+
+      .lb-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .lb-rank {
+        width: 44px;
+        font-family: var(--px);
+        font-size: 11px;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      .lb-row.rank-1 .lb-rank { color: var(--rank-gold); }
+      .lb-row.rank-2 .lb-rank { color: var(--rank-silver); }
+      .lb-row.rank-3 .lb-rank { color: var(--rank-bronze); }
+      .lb-row.rank-4 .lb-rank { color: var(--rank-elite); }
+
+      .lb-info {
+        min-width: 0;
+      }
+
+      .lb-name {
+        font-size: 17px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .lb-meta {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .lb-xp {
+        font-family: var(--px);
+        font-size: 10px;
+        color: var(--xp-cyan);
+        white-space: nowrap;
+      }
+
+      .plain-av {
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+        border: 2px solid var(--border);
+        background: #14102e;
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+        font-family: var(--px);
+        font-size: 12px;
+      }
+
+      /* How to use code box */
+      pre {
+        margin: 0;
+        max-width: 100%;
+        padding: 16px;
+        border: 2px solid var(--border);
+        background: #080614;
+        color: #eae6ff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12.5px;
+        line-height: 1.55;
+        overflow-x: auto;
+      }
+
+      @media (max-width: 639px) {
+        .podium-slot.first {
+          order: -1;
+        }
+        .podium-slot.first .podium-frame-wrap {
+          padding: 10px 36px 6px;
+        }
+      }
+
+      /* ===== RANK FRAMES (copy from here) ===== */
+      @property --a {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+      }
+
+      .frame {
+        --s: 120px;
+        --d: #78460a;
+        --m: #e8aa1e;
+        --l: #ffec8c;
+        --glow: #ffcd46;
+        --gem: #ff466e;
+        --gem2: #ff9eb4;
+        --r: 8%;
+        --px: "Press Start 2P", ui-monospace, monospace;
+        --clip: polygon(
+          var(--r) 0,
+          calc(100% - var(--r)) 0,
+          100% var(--r),
+          100% calc(100% - var(--r)),
+          calc(100% - var(--r)) 100%,
+          var(--r) 100%,
+          0 calc(100% - var(--r)),
+          0 var(--r)
+        );
+        position: relative;
+        width: var(--s);
+        height: var(--s);
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        overflow: visible;
+        isolation: isolate;
+        user-select: none;
+        filter:
+          drop-shadow(0 5px 0 rgba(12, 8, 24, 0.92))
+          drop-shadow(0 0 calc(var(--s) * 0.14) color-mix(in srgb, var(--glow) 55%, transparent));
+      }
+
+      .frame.gold {
+        --s: 190px;
+        --d: #78460a;
+        --m: #e8aa1e;
+        --l: #ffec8c;
+        --glow: #ffcd46;
+        --gem: #ff466e;
+        --gem2: #ff9eb4;
+        --r: 8%;
+      }
+
+      .frame.silver {
+        --s: 150px;
+        --d: #46526a;
+        --m: #b2c2d8;
+        --l: #eef7ff;
+        --glow: #a0cdff;
+        --gem: #46aaff;
+        --gem2: #b8e4ff;
+        --r: 22%;
+      }
+
+      .frame.bronze {
+        --s: 118px;
+        --d: #542a10;
+        --m: #c07034;
+        --l: #f4b068;
+        --glow: #ff8c3c;
+        --gem: #3ce18c;
+        --gem2: #a8ffd2;
+        --r: 5%;
+      }
+
+      .frame.elite {
+        --s: 96px;
+        --d: #2c1e6e;
+        --m: #6c4bf0;
+        --l: #beacff;
+        --glow: #9b82ff;
+        --gem: #4fd8f0;
+        --gem2: #c4f6ff;
+        --r: 8%;
+      }
+
+      .frame.small {
+        --s: 52px;
+        filter:
+          drop-shadow(0 3px 0 rgba(12, 8, 24, 0.92))
+          drop-shadow(0 0 8px color-mix(in srgb, var(--glow) 42%, transparent));
+      }
+
+      .frame .ring {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: #0c0818;
+        clip-path: var(--clip);
+      }
+
+      .frame .ring::before {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        clip-path: var(--clip);
+        background:
+          repeating-conic-gradient(
+            rgba(12, 8, 24, 0.14) 0 25%,
+            rgba(255, 255, 255, 0.1) 0 50%
+          )
+          0 0 / 8px 8px,
+          linear-gradient(135deg, var(--l) 0%, var(--m) 48%, var(--d) 100%);
+        box-shadow:
+          inset 3px 3px 0 rgba(255, 255, 255, 0.52),
+          inset -3px -3px 0 rgba(12, 8, 24, 0.58);
+      }
+
+      .frame .ring::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        clip-path: var(--clip);
+        background: conic-gradient(
+          from var(--a),
+          transparent 0deg 265deg,
+          rgba(255, 255, 255, 0.92) 308deg,
+          color-mix(in srgb, var(--l) 90%, #ffffff) 326deg,
+          transparent 355deg
+        );
+        mix-blend-mode: screen;
+        opacity: 0.78;
+        animation: nw-rf-spin 3.6s linear infinite;
+      }
+
+      .frame.small .ring::before {
+        inset: 2px;
+        background-size: 6px 6px, 100% 100%;
+        box-shadow:
+          inset 2px 2px 0 rgba(255, 255, 255, 0.5),
+          inset -2px -2px 0 rgba(12, 8, 24, 0.55);
+      }
+
+      .frame.small .ring::after {
+        inset: 2px;
+      }
+
+      .frame .fx {
+        position: absolute;
+        inset: 4px;
+        z-index: 3;
+        pointer-events: none;
+        clip-path: var(--clip);
+      }
+
+      .frame.bronze .fx {
+        background:
+          radial-gradient(circle at 8% 32%, var(--l) 0 1.8px, #0c0818 2px, transparent 3px),
+          radial-gradient(circle at 8% 50%, var(--l) 0 1.8px, #0c0818 2px, transparent 3px),
+          radial-gradient(circle at 8% 68%, var(--l) 0 1.8px, #0c0818 2px, transparent 3px),
+          radial-gradient(circle at 92% 32%, var(--l) 0 1.8px, #0c0818 2px, transparent 3px),
+          radial-gradient(circle at 92% 50%, var(--l) 0 1.8px, #0c0818 2px, transparent 3px),
+          radial-gradient(circle at 92% 68%, var(--l) 0 1.8px, #0c0818 2px, transparent 3px);
+      }
+
+      .frame.elite .fx {
+        background:
+          radial-gradient(circle at 30% 6%, var(--gem) 0 1.5px, #0c0818 2px, transparent 3px),
+          radial-gradient(circle at 70% 6%, var(--gem) 0 1.5px, #0c0818 2px, transparent 3px),
+          radial-gradient(circle at 6% 35%, var(--gem) 0 1.5px, #0c0818 2px, transparent 3px),
+          radial-gradient(circle at 6% 65%, var(--gem) 0 1.5px, #0c0818 2px, transparent 3px),
+          radial-gradient(circle at 94% 35%, var(--gem) 0 1.5px, #0c0818 2px, transparent 3px),
+          radial-gradient(circle at 94% 65%, var(--gem) 0 1.5px, #0c0818 2px, transparent 3px);
+      }
+
+      .frame .av {
+        position: relative;
+        z-index: 4;
+        width: calc(var(--s) * 0.74);
+        height: calc(var(--s) * 0.74);
+        clip-path: var(--clip);
+        background: #0c0818;
+        padding: 3px;
+        display: grid;
+        place-items: center;
+      }
+
+      .frame.small .av {
+        width: calc(var(--s) * 0.72);
+        height: calc(var(--s) * 0.72);
+        padding: 2px;
+      }
+
+      .frame .av-inner {
+        width: 100%;
+        height: 100%;
+        clip-path: var(--clip);
+        overflow: hidden;
+        background: linear-gradient(160deg, #1b1540 0%, #100c28 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--px);
+        font-size: calc(var(--s) * 0.22);
+        color: var(--l);
+        text-shadow: 0 2px 0 #0c0818;
+      }
+
+      .frame .g {
+        position: absolute;
+        z-index: 7;
+        width: calc(var(--s) * 0.115);
+        height: calc(var(--s) * 0.115);
+        min-width: 7px;
+        min-height: 7px;
+        background: linear-gradient(135deg, #ffffff 0%, var(--gem2) 28%, var(--gem) 68%, #1a0d2e 100%);
+        border: 2px solid #0c0818;
+        transform: rotate(45deg);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--gem) 75%, transparent);
+        animation: nw-rf-twinkle 2.2s steps(4, end) infinite;
+      }
+
+      .frame .g.tl { top: calc(var(--s) * 0.035); left: calc(var(--s) * 0.035); }
+      .frame .g.tr { top: calc(var(--s) * 0.035); right: calc(var(--s) * 0.035); animation-delay: 0.45s; }
+      .frame .g.bl { bottom: calc(var(--s) * 0.035); left: calc(var(--s) * 0.035); animation-delay: 0.9s; }
+      .frame .g.br { bottom: calc(var(--s) * 0.035); right: calc(var(--s) * 0.035); animation-delay: 1.35s; }
+
+      .frame.silver .g.tl { top: calc(var(--s) * 0.1); left: calc(var(--s) * 0.1); }
+      .frame.silver .g.tr { top: calc(var(--s) * 0.1); right: calc(var(--s) * 0.1); }
+      .frame.silver .g.bl { bottom: calc(var(--s) * 0.1); left: calc(var(--s) * 0.1); }
+      .frame.silver .g.br { bottom: calc(var(--s) * 0.1); right: calc(var(--s) * 0.1); }
+
+      .frame.small .g {
+        width: 7px;
+        height: 7px;
+        border-width: 1.5px;
+      }
+
+      .frame .sp {
+        position: absolute;
+        z-index: 9;
+        width: calc(var(--s) * 0.13);
+        height: calc(var(--s) * 0.13);
+        min-width: 12px;
+        min-height: 12px;
+        pointer-events: none;
+        background: #ffffff;
+        clip-path: polygon(
+          50% 0%,
+          60% 40%,
+          100% 50%,
+          60% 60%,
+          50% 100%,
+          40% 60%,
+          0% 50%,
+          40% 40%
+        );
+        filter: drop-shadow(0 0 6px #ffffff);
+        animation: nw-rf-glint 2.6s ease-in-out infinite;
+      }
+
+      .frame .sp.a { top: calc(var(--s) * -0.04); right: calc(var(--s) * -0.04); }
+      .frame .sp.b {
+        bottom: calc(var(--s) * 0.12);
+        left: calc(var(--s) * -0.07);
+        width: calc(var(--s) * 0.1);
+        height: calc(var(--s) * 0.1);
+        animation-delay: 1.3s;
+      }
+
+      .frame .pa {
+        position: absolute;
+        inset: calc(var(--s) * -0.14);
+        z-index: 8;
+        pointer-events: none;
+      }
+
+      .frame .pa .pt {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--l);
+        box-shadow: 0 0 6px var(--glow);
+        animation: nw-rf-rise 2.4s steps(8, end) infinite;
+      }
+
+      .frame .pa .pt:nth-child(1) { left: 14%; bottom: 18%; animation-delay: 0s; }
+      .frame .pa .pt:nth-child(2) { left: 82%; bottom: 26%; animation-delay: 0.6s; }
+      .frame .pa .pt:nth-child(3) { left: 26%; bottom: 68%; animation-delay: 1.2s; }
+      .frame .pa .pt:nth-child(4) { left: 72%; bottom: 62%; animation-delay: 1.8s; }
+
+      .frame.silver .pa .pt {
+        background: #ffffff;
+        box-shadow: 0 0 6px #a0cdff;
+        animation-name: nw-rf-fall;
+      }
+      .frame.silver .pa .pt:nth-child(1) { top: 8%; bottom: auto; left: 16%; }
+      .frame.silver .pa .pt:nth-child(2) { top: 14%; bottom: auto; left: 80%; }
+      .frame.silver .pa .pt:nth-child(3) { top: 34%; bottom: auto; left: 10%; }
+      .frame.silver .pa .pt:nth-child(4) { top: 28%; bottom: auto; left: 88%; }
+
+      .frame.bronze .pa .pt { background: #ffba4a; box-shadow: 0 0 7px #ff6a1a; }
+      .frame.elite .pa .pt { background: #4fd8f0; box-shadow: 0 0 7px #4fd8f0; }
+
+      .frame .cr {
+        position: absolute;
+        left: 50%;
+        top: calc(var(--s) * -0.22);
+        transform: translateX(-50%);
+        z-index: 9;
+        width: calc(var(--s) * 0.44);
+        height: calc(var(--s) * 0.25);
+        pointer-events: none;
+        filter: drop-shadow(0 2px 0 #0c0818) drop-shadow(0 0 8px rgba(255, 205, 70, 0.72));
+        animation: nw-rf-bob 2.2s ease-in-out infinite;
+      }
+
+      .frame.gold .cr::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #ffec8c 0%, #e8aa1e 55%, #8f550c 100%);
+        clip-path: polygon(
+          6% 100%,
+          0% 34%,
+          22% 58%,
+          32% 16%,
+          44% 52%,
+          50% 0%,
+          56% 52%,
+          68% 16%,
+          78% 58%,
+          100% 34%,
+          94% 100%
+        );
+      }
+
+      .frame.gold .cr::after {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: 0;
+        height: 26%;
+        border: 1.5px solid #0c0818;
+        background:
+          radial-gradient(circle at 22% 50%, #ff466e 0 2.5px, #0c0818 3px, transparent 3.4px),
+          radial-gradient(circle at 50% 50%, #4fd8f0 0 2.5px, #0c0818 3px, transparent 3.4px),
+          radial-gradient(circle at 78% 50%, #ff466e 0 2.5px, #0c0818 3px, transparent 3.4px),
+          linear-gradient(180deg, #a66816 0%, #6d3d08 100%);
+      }
+
+      .frame .cr.crest {
+        top: calc(var(--s) * -0.1);
+        width: calc(var(--s) * 0.19);
+        height: calc(var(--s) * 0.19);
+        min-width: 18px;
+        min-height: 18px;
+        animation: none;
+      }
+
+      .frame .cr.crest::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, var(--l) 0%, var(--m) 55%, var(--d) 100%);
+        clip-path: polygon(50% 0%, 100% 28%, 100% 72%, 50% 100%, 0% 72%, 0% 28%);
+      }
+
+      .frame .cr.crest::after {
+        content: "";
+        position: absolute;
+        inset: 28%;
+        border-radius: 50%;
+        border: 1.5px solid #0c0818;
+        background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--gem) 65%);
+      }
+
+      .frame .wing {
+        position: absolute;
+        top: 50%;
+        width: calc(var(--s) * 0.44);
+        height: calc(var(--s) * 0.52);
+        z-index: 1;
+        pointer-events: none;
+        filter:
+          drop-shadow(1px 0 0 #0c0818)
+          drop-shadow(-1px 0 0 #0c0818)
+          drop-shadow(0 1px 0 #0c0818)
+          drop-shadow(0 -1px 0 #0c0818)
+          drop-shadow(0 0 10px rgba(255, 205, 70, 0.45));
+      }
+
+      .frame .wing.l {
+        right: calc(100% - var(--s) * 0.04);
+        transform-origin: right center;
+        transform: translateY(-54%);
+        animation: nw-rf-flap-l 1.8s ease-in-out infinite;
+      }
+
+      .frame .wing.r {
+        left: calc(100% - var(--s) * 0.04);
+        transform-origin: left center;
+        transform: translateY(-54%);
+        animation: nw-rf-flap-r 1.8s ease-in-out infinite;
+      }
+
+      .frame .wing .f1,
+      .frame .wing .f2,
+      .frame .wing .f3 {
+        position: absolute;
+        right: 0;
+        background: linear-gradient(90deg, #ffec8c 0%, #e8aa1e 55%, #9d5e0e 100%);
+        border-top: 2px solid #ffec8c;
+        clip-path: polygon(0% 15%, 100% 35%, 100% 82%, 22% 100%);
+      }
+
+      .frame .wing.r .f1,
+      .frame .wing.r .f2,
+      .frame .wing.r .f3 {
+        left: 0;
+        right: auto;
+        background: linear-gradient(270deg, #ffec8c 0%, #e8aa1e 55%, #9d5e0e 100%);
+        clip-path: polygon(100% 15%, 0% 35%, 0% 82%, 78% 100%);
+      }
+
+      .frame .wing .f1 { top: 0; width: 100%; height: 44%; }
+      .frame .wing .f2 { top: 28%; width: 86%; height: 40%; }
+      .frame .wing .f3 { top: 54%; width: 68%; height: 36%; }
+
+      .frame .cs {
+        position: absolute;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(160deg, #ffffff 0%, #b8e4ff 45%, #46aaff 100%);
+        filter:
+          drop-shadow(1px 0 0 #0c0818)
+          drop-shadow(-1px 0 0 #0c0818)
+          drop-shadow(0 1px 0 #0c0818)
+          drop-shadow(0 0 8px rgba(160, 205, 255, 0.72));
+        animation: nw-rf-shimmer 2.4s ease-in-out infinite;
+      }
+
+      .frame .cs.t {
+        top: calc(var(--s) * -0.17);
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(var(--s) * 0.18);
+        height: calc(var(--s) * 0.2);
+        clip-path: polygon(50% 0%, 100% 52%, 75% 100%, 25% 100%, 0% 52%);
+      }
+
+      .frame .cs.lf {
+        top: 50%;
+        left: calc(var(--s) * -0.16);
+        transform: translateY(-50%) rotate(-90deg);
+        width: calc(var(--s) * 0.14);
+        height: calc(var(--s) * 0.18);
+        clip-path: polygon(50% 0%, 100% 60%, 72% 100%, 28% 100%, 0% 60%);
+        animation-delay: 0.4s;
+      }
+
+      .frame .cs.rt {
+        top: 50%;
+        right: calc(var(--s) * -0.16);
+        transform: translateY(-50%) rotate(90deg);
+        width: calc(var(--s) * 0.14);
+        height: calc(var(--s) * 0.18);
+        clip-path: polygon(50% 0%, 100% 60%, 72% 100%, 28% 100%, 0% 60%);
+        animation-delay: 0.8s;
+      }
+
+      .frame .cs.tl {
+        top: calc(var(--s) * -0.08);
+        left: calc(var(--s) * -0.06);
+        transform: rotate(-38deg);
+        width: calc(var(--s) * 0.11);
+        height: calc(var(--s) * 0.15);
+        clip-path: polygon(50% 0%, 100% 65%, 50% 100%, 0% 65%);
+        animation-delay: 1.2s;
+      }
+
+      .frame .cs.tr {
+        top: calc(var(--s) * -0.08);
+        right: calc(var(--s) * -0.06);
+        transform: rotate(38deg);
+        width: calc(var(--s) * 0.11);
+        height: calc(var(--s) * 0.15);
+        clip-path: polygon(50% 0%, 100% 65%, 50% 100%, 0% 65%);
+        animation-delay: 1.6s;
+      }
+
+      .frame .fl {
+        position: absolute;
+        bottom: calc(100% - 4px);
+        z-index: 1;
+        width: calc(var(--s) * 0.22);
+        height: calc(var(--s) * 0.28);
+        pointer-events: none;
+        transform-origin: bottom center;
+        background: linear-gradient(180deg, #ffdf4a 0%, #ff7a1f 58%, #d93814 100%);
+        clip-path: polygon(50% 0%, 82% 38%, 100% 74%, 84% 100%, 16% 100%, 0% 72%, 22% 36%);
+        filter:
+          drop-shadow(1px 0 0 #0c0818)
+          drop-shadow(-1px 0 0 #0c0818)
+          drop-shadow(0 -1px 0 #0c0818)
+          drop-shadow(0 0 8px rgba(255, 140, 60, 0.78));
+        animation: nw-rf-flicker 0.9s steps(3, end) infinite;
+      }
+
+      .frame .fl.a { left: calc(var(--s) * 0.1); }
+      .frame .fl.b { right: calc(var(--s) * 0.1); height: calc(var(--s) * 0.23); animation-delay: 0.35s; }
+
+      .frame .fl .in {
+        position: absolute;
+        inset: 34% 24% 8% 24%;
+        background: linear-gradient(180deg, #fff5a8 0%, #ffbe3b 100%);
+        clip-path: polygon(50% 0%, 92% 64%, 76% 100%, 24% 100%, 8% 64%);
+      }
+
+      .frame > .pt {
+        position: absolute;
+        left: 50%;
+        bottom: calc(var(--s) * -0.07);
+        transform: translateX(-50%);
+        z-index: 10;
+        min-width: calc(var(--s) * 0.56);
+        padding: 4px 10px;
+        border: 2px solid var(--m);
+        outline: 2px solid #0c0818;
+        background: #0c0818;
+        color: var(--l);
+        font-family: var(--px);
+        font-size: clamp(7px, calc(var(--s) * 0.085), 11px);
+        line-height: 1.1;
+        text-align: center;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        box-shadow: inset 0 2px 0 color-mix(in srgb, var(--l) 35%, transparent);
+      }
+
+      .frame.small .wing,
+      .frame.small .cs,
+      .frame.small .fl,
+      .frame.small .cr,
+      .frame.small .pa,
+      .frame.small .sp,
+      .frame.small > .pt {
+        display: none !important;
+      }
+
+      @media (max-width: 639px) {
+        .frame.gold { --s: 136px; }
+        .frame.silver { --s: 110px; }
+        .frame.bronze { --s: 92px; }
+      }
+
+      @keyframes nw-rf-spin { to { --a: 360deg; } }
+      @keyframes nw-rf-twinkle {
+        0%, 100% { filter: brightness(1) drop-shadow(0 0 4px var(--gem)); }
+        50% { filter: brightness(1.35) drop-shadow(0 0 9px var(--gem2)); }
+      }
+      @keyframes nw-rf-glint {
+        0%, 100% { opacity: 0.25; transform: scale(0.65) rotate(0deg); }
+        45%, 55% { opacity: 1; transform: scale(1.12) rotate(12deg); }
+      }
+      @keyframes nw-rf-rise {
+        0% { opacity: 0; transform: translateY(0) scale(0.8); }
+        20% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-28px) scale(0.5); }
+      }
+      @keyframes nw-rf-fall {
+        0% { opacity: 0; transform: translateY(-6px) scale(0.9); }
+        20% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(28px) scale(0.6); }
+      }
+      @keyframes nw-rf-bob {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(-3px); }
+      }
+      @keyframes nw-rf-flap-l {
+        0%, 100% { transform: translateY(-54%) rotate(0deg); }
+        50% { transform: translateY(-56%) rotate(-9deg); }
+      }
+      @keyframes nw-rf-flap-r {
+        0%, 100% { transform: translateY(-54%) rotate(0deg); }
+        50% { transform: translateY(-56%) rotate(9deg); }
+      }
+      @keyframes nw-rf-shimmer {
+        0%, 100% {
+          filter: brightness(1) drop-shadow(1px 0 0 #0c0818) drop-shadow(-1px 0 0 #0c0818)
+            drop-shadow(0 1px 0 #0c0818) drop-shadow(0 0 7px rgba(160, 205, 255, 0.55));
+        }
+        50% {
+          filter: brightness(1.22) drop-shadow(1px 0 0 #0c0818) drop-shadow(-1px 0 0 #0c0818)
+            drop-shadow(0 1px 0 #0c0818) drop-shadow(0 0 13px rgba(238, 247, 255, 0.9));
+        }
+      }
+      @keyframes nw-rf-flicker {
+        0%, 100% { transform: scaleY(1) skewX(0deg); }
+        33% { transform: scaleY(1.1) skewX(-4deg); }
+        66% { transform: scaleY(0.92) skewX(4deg); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .frame .ring::after,
+        .frame .g,
+        .frame .sp,
+        .frame .pa .pt,
+        .frame .cr,
+        .frame .wing,
+        .frame .cs,
+        .frame .fl {
+          animation: none !important;
+        }
+      }
+      /* ===== END RANK FRAMES ===== */
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <h1>NETWISE · ANIMATED RANK FRAMES</h1>
+        <p>
+          Play, Quest &amp; Learn Networking — pure HTML + CSS rank frames for Ranks #1–#10 (Ranks #11+ stay unframed).
+        </p>
+      </header>
+
+      <section class="card" aria-label="Podium Demo">
+        <h2 class="section-title">01 · PODIUM DEMO (2ND · 1ST · 3RD)</h2>
+        <div class="podium">
+          <article class="podium-slot second">
+            <div class="podium-frame-wrap">
+              <div class="frame silver">
+                <div class="cs t"></div>
+                <div class="cs lf"></div>
+                <div class="cs rt"></div>
+                <div class="cs tl"></div>
+                <div class="cs tr"></div>
+                <div class="ring"></div>
+                <div class="fx"></div>
+                <div class="av"><div class="av-inner">AR</div></div>
+                <div class="g tl"></div><div class="g tr"></div><div class="g bl"></div><div class="g br"></div>
+                <div class="sp a"></div>
+                <div class="pa"><div class="pt"></div><div class="pt"></div><div class="pt"></div><div class="pt"></div></div>
+                <div class="cr crest"></div>
+                <div class="pt">2ND</div>
+              </div>
+            </div>
+            <h3 class="podium-name">Ana</h3>
+            <div class="podium-xp">1,240 XP</div>
+            <span class="podium-tag">OCTAGON · ICE</span>
+          </article>
+
+          <article class="podium-slot first">
+            <div class="podium-frame-wrap">
+              <div class="frame gold">
+                <div class="wing l"><div class="f1"></div><div class="f2"></div><div class="f3"></div></div>
+                <div class="wing r"><div class="f1"></div><div class="f2"></div><div class="f3"></div></div>
+                <div class="ring"></div>
+                <div class="fx"></div>
+                <div class="av"><div class="av-inner">BD</div></div>
+                <div class="g tl"></div><div class="g tr"></div><div class="g bl"></div><div class="g br"></div>
+                <div class="sp a"></div><div class="sp b"></div>
+                <div class="pa"><div class="pt"></div><div class="pt"></div><div class="pt"></div><div class="pt"></div></div>
+                <div class="cr"></div>
+                <div class="pt">1ST</div>
+              </div>
+            </div>
+            <h3 class="podium-name">Britney</h3>
+            <div class="podium-xp">1,560 XP</div>
+            <span class="podium-tag">WINGS · CROWN</span>
+          </article>
+
+          <article class="podium-slot third">
+            <div class="podium-frame-wrap">
+              <div class="frame bronze">
+                <div class="fl a"><div class="in"></div></div>
+                <div class="fl b"><div class="in"></div></div>
+                <div class="ring"></div>
+                <div class="fx"></div>
+                <div class="av"><div class="av-inner">ML</div></div>
+                <div class="g tl"></div><div class="g tr"></div><div class="g bl"></div><div class="g br"></div>
+                <div class="sp a"></div>
+                <div class="pa"><div class="pt"></div><div class="pt"></div><div class="pt"></div><div class="pt"></div></div>
+                <div class="cr crest"></div>
+                <div class="pt">3RD</div>
+              </div>
+            </div>
+            <h3 class="podium-name">Mark</h3>
+            <div class="podium-xp">980 XP</div>
+            <span class="podium-tag">PLATE · FLAMES</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Leaderboard Row Demo">
+        <h2 class="section-title">02 · RANKS 4–10 ELITE &amp; COMPACT LEADERBOARD ROWS</h2>
+        <div class="tier-grid">
+          <div class="elite-card">
+            <div class="frame elite">
+              <div class="ring"></div>
+              <div class="fx"></div>
+              <div class="av"><div class="av-inner">JS</div></div>
+              <div class="g tl"></div><div class="g tr"></div><div class="g bl"></div><div class="g br"></div>
+              <div class="sp a"></div>
+              <div class="pa"><div class="pt"></div><div class="pt"></div><div class="pt"></div><div class="pt"></div></div>
+              <div class="cr crest"></div>
+              <div class="pt">TOP 10</div>
+            </div>
+            <h3 class="podium-name">Ranks 4–10</h3>
+            <div class="podium-xp">ELITE VANGUARD</div>
+            <span class="podium-tag">CYAN SPARKS · #6C4BF0</span>
+          </div>
+
+          <div class="rows">
+            <div class="lb-row rank-1">
+              <div class="lb-left">
+                <span class="lb-rank">#1</span>
+                <div class="frame gold small">
+                  <div class="ring"></div>
+                  <div class="av"><div class="av-inner">BD</div></div>
+                  <div class="g tl"></div><div class="g tr"></div><div class="g bl"></div><div class="g br"></div>
+                </div>
+                <div class="lb-info">
+                  <div class="lb-name">Britney</div>
+                  <div class="lb-meta">BSIT-3A · Core Router</div>
+                </div>
+              </div>
+              <span class="lb-xp">1,560 XP</span>
+            </div>
+
+            <div class="lb-row rank-2">
+              <div class="lb-left">
+                <span class="lb-rank">#2</span>
+                <div class="frame silver small">
+                  <div class="ring"></div>
+                  <div class="av"><div class="av-inner">AR</div></div>
+                  <div class="g tl"></div><div class="g tr"></div><div class="g bl"></div><div class="g br"></div>
+                </div>
+                <div class="lb-info">
+                  <div class="lb-name">Ana</div>
+                  <div class="lb-meta">BSIT-3A · Main Switch</div>
+                </div>
+              </div>
+              <span class="lb-xp">1,240 XP</span>
+            </div>
+
+            <div class="lb-row rank-3">
+              <div class="lb-left">
+                <span class="lb-rank">#3</span>
+                <div class="frame bronze small">
+                  <div class="ring"></div>
+                  <div class="av"><div class="av-inner">ML</div></div>
+                  <div class="g tl"></div><div class="g tr"></div><div class="g bl"></div><div class="g br"></div>
+                </div>
+                <div class="lb-info">
+                  <div class="lb-name">Mark</div>
+                  <div class="lb-meta">BSIT-3B · Access Point</div>
+                </div>
+              </div>
+              <span class="lb-xp">980 XP</span>
+            </div>
+
+            <div class="lb-row rank-4">
+              <div class="lb-left">
+                <span class="lb-rank">#4</span>
+                <div class="frame elite small">
+                  <div class="ring"></div>
+                  <div class="av"><div class="av-inner">JS</div></div>
+                  <div class="g tl"></div><div class="g tr"></div><div class="g bl"></div><div class="g br"></div>
+                </div>
+                <div class="lb-info">
+                  <div class="lb-name">Jay (Ranks 4–10)</div>
+                  <div class="lb-meta">BSIT-3A · Packet Scout</div>
+                </div>
+              </div>
+              <span class="lb-xp">840 XP</span>
+            </div>
+
+            <div class="lb-row">
+              <div class="lb-left">
+                <span class="lb-rank">#11</span>
+                <div class="plain-av">AD</div>
+                <div class="lb-info">
+                  <div class="lb-name">Alex (Rank 11+)</div>
+                  <div class="lb-meta">BSIT-3C · No rank frame</div>
+                </div>
+              </div>
+              <span class="lb-xp">410 XP</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="How to use">
+        <h2 class="section-title">03 · HOW TO USE</h2>
+        <pre><code>&lt;!-- 1. Copy the CSS between /* ===== RANK FRAMES ===== */ and /* ===== END RANK FRAMES ===== */ --&gt;
+&lt;!-- 2. Drop a frame around any avatar (&lt;img&gt; or initials). Override size with --s --&gt;
+&lt;div class="frame gold" style="--s:200px"&gt;
+  &lt;div class="wing l"&gt;&lt;div class="f1"&gt;&lt;/div&gt;&lt;div class="f2"&gt;&lt;/div&gt;&lt;div class="f3"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="wing r"&gt;&lt;div class="f1"&gt;&lt;/div&gt;&lt;div class="f2"&gt;&lt;/div&gt;&lt;div class="f3"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="ring"&gt;&lt;/div&gt;
+  &lt;div class="fx"&gt;&lt;/div&gt;
+  &lt;div class="av"&gt;&lt;div class="av-inner"&gt;&lt;img src="photo.jpg" alt="Player" /&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="g tl"&gt;&lt;/div&gt;&lt;div class="g tr"&gt;&lt;/div&gt;&lt;div class="g bl"&gt;&lt;/div&gt;&lt;div class="g br"&gt;&lt;/div&gt;
+  &lt;div class="sp a"&gt;&lt;/div&gt;&lt;div class="sp b"&gt;&lt;/div&gt;
+  &lt;div class="pa"&gt;&lt;div class="pt"&gt;&lt;/div&gt;&lt;div class="pt"&gt;&lt;/div&gt;&lt;div class="pt"&gt;&lt;/div&gt;&lt;div class="pt"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="cr"&gt;&lt;/div&gt;
+  &lt;div class="pt"&gt;1ST&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 3. Swap "gold" for "silver" (2ND), "bronze" (3RD), or "elite" (TOP 10). Add "small" for leaderboard rows. --&gt;
+&lt;!--    Ranks &gt; 10 render a plain avatar with no .frame wrapper. --&gt;</code></pre>
+      </section>
+    </main>
+  </body>
+</html>
