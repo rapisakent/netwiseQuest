@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix NetWise — DOrSU Networking \u0026 Digital Safety",
+  "description": "Interactive multimedia platform for Davao Oriental State University students to master computer networking, 2D cable wiring, and digital safety.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
